@@ -50,10 +50,7 @@ module.exports = {
 
       xl: "1200px",
       // => @media (min-width: 1440px) { ... }
-      "2xl": "1444px",
-      "zoom-125%": "1536px",
-      "zoom-150%": "1280px",
-      full: "1920px",
+      "2xl" : "1444px",
 
       "-xs": {
         max: "409.98px",
@@ -69,9 +66,6 @@ module.exports = {
       },
       "-xl": {
         max: "1199.98px",
-      },
-      "-2xl": {
-        max: "1443.98px",
       },
     },
     borderWidth: {
@@ -104,23 +98,23 @@ module.exports = {
     },
     fontSize: {
       h1: [
-        "clamp(40px,calc(40/1920*100rem),calc(40/1920*100rem))",
+        "clamp(48px,calc(40/1920*100rem),calc(40/1920*100rem))",
         { lineHeight: "1.25" },
       ],
       h2: [
-        "clamp(32px,calc(32/1920*100rem),calc(32/1920*100rem))",
+        "clamp(32px,calc(32/1920*100rem),calc(20/1920*100rem))",
         { lineHeight: "1.3" },
       ],
       h3: [
-        "clamp(24	px,calc(24/1920*100rem),calc(24/1920*100rem))",
-        { lineHeight: "1.35" },
+        "clamp(24px,calc(24/1920*100rem),calc(18/1920*100rem))",
+        { lineHeight: "1.3" },
       ],
       h4: [
         "clamp(20px,calc(20/1920*100rem),calc(20/1920*100rem))",
         { lineHeight: "1.4" },
       ],
       h5: [
-        "clamp(18px,calc(18/1918*100rem),calc(18/1920*100rem))",
+        "clamp(16px,calc(18/1918*100rem),calc(18/1920*100rem))",
         { lineHeight: "1.4" },
       ],
       0: ["0", { lineHeight: "0" }],
@@ -286,10 +280,9 @@ module.exports = {
           2: "#216A2F",
           3: "#3A8F42",
           4: "#58BA59",
-          5: "linear-gradient(45deg, #00A887 0%, #07BD9A 45%, #00624E 100%)",
-          6: "#CC1323",
-          7: "#0C4EA2",
-          8: "#002277",
+          5: "#CC1323",
+          6: "#0C4EA2",
+          7: "#002277",
         },
         neutral: {
           50: "#f6f6f6",
@@ -341,10 +334,6 @@ module.exports = {
       },
       backgroundImage: ({ theme }) => ({
         "linear-1": `linear-gradient(90deg, #181830 -0.01%, #1D1D38 19.26%, #141228 40.12%, #2C223A 75.47%, #231B33 99.98%)`,
-        "linear-primary": `linear-gradient(90deg, #814F2F 9%, #A58A55 27%, #E2CDB0 50%, #BDA77E 69%, #814F2F 100%)`,
-        "gray-to-white": "linear-gradient(to right, #6C7680, #FFFFFF)",
-        "radial-gray-center":
-          " radial-gradient(circle,rgba(108, 118, 128, 1) 0%, rgba(255, 255, 255, 1) 100%)",
       }),
       backgroundPosition: {
         "pos-100-0": "100% 0%",
@@ -358,6 +347,7 @@ module.exports = {
         DEFAULT: "12.5px",
       },
       borderRadius: {
+        0:"0 /* 0px */",
         1: "calc(4/1920*100rem) /* 4px */",
         2: "calc(8/1920*100rem) /* 8px */",
         3: "calc(12/1920*100rem) /* 12px */",
@@ -570,58 +560,42 @@ module.exports = {
             paddingRight: "calc(86/1920*100rem)",
           },
         },
-        ".title-64": {
-          fontWeight: "700",
-          fontSize: "calc(36/1920*100rem)", // 4xl
-          [`@media (min-width: ${theme("screens.md")})`]: {
-            fontSize: "calc(40/1920*100rem)", // 5xl
-          },
+        ".container-px-60": {
+          paddingLeft: "calc(16/1920*100rem)",
+          paddingRight: "calc(16/1920*100rem)",
           [`@media (min-width: ${theme("screens.lg")})`]: {
-            fontSize: "calc(48/1920*100rem)", // 6xl
+            paddingLeft: "calc(60/1920*100rem)",
+            paddingRight: "calc(60/1920*100rem)",
           },
           [`@media (min-width: ${theme("screens.xl")})`]: {
-            fontSize: "calc(64/1920*100rem)", // 64
+            paddingLeft: "calc(60/1920*100rem)",
+            paddingRight: "calc(60/1920*100rem)",
           },
+        },
+        ".bg-primary":{
+          background : "linear-gradient(45deg,#814F2F 9%,#A58A55 27%,#E2CDB0 50%,#BDA77E 69%,#814F2F 100%)",
+        },
+        ".title-64": {
+          "@apply": "text-4xl md:text-5xl lg:text-6xl xl:text-64 font-bold",
         },
         ".title-48": {
-          fontWeight: "600",
-          lineHeight: "1.18",
-          fontSize: "calc(36/1920*100rem)", // 4xl
-          [`@media (min-width: ${theme("screens.md")})`]: {
-            fontSize: "calc(36/1920*100rem)", // still 4xl
-          },
-          [`@media (min-width: ${theme("screens.xl")})`]: {
-            fontSize: "calc(48/1920*100rem)", // 6xl
-          },
+          "@apply":
+            "text-4xl md:text-4xl xl:text-6xl font-semibold leading-[1.18]",
         },
         ".title-40": {
-          fontWeight: "700",
-          fontSize: "calc(36/1920*100rem)", // 4xl
-          [`@media (min-width: ${theme("screens.lg")})`]: {
-            fontSize: "calc(40/1920*100rem)", // 5xl
-          },
+          "@apply": "text-4xl lg:text-5xl font-bold",
         },
         ".title-32": {
-          fontSize: "22px",
-          lineHeight: "1.1",
+          "@apply": "text-[22px] lg:text-32 leading-[1.1]",
         },
         ".title-28": {
-          fontSize: "20px",
-          [`@media (min-width: ${theme("screens.lg")})`]: {
-            fontSize: `${28 / 19.2}rem`, // rem:text-[28px]
-          },
+          "@apply": "text-[20px] lg:text-28",
         },
         ".title-24": {
-          fontSize: "18px",
-          [`@media (min-width: ${theme("screens.lg")})`]: {
-            fontSize: "clamp(18px,calc(24/1920*100rem),calc(24/1920*100rem))", // 2xl
-          },
+          "@apply": "text-[18px] lg:text-2xl",
         },
         ".title-20": {
-          fontSize: "16px",
-          [`@media (min-width: ${theme("screens.lg")})`]: {
-            fontSize: "calc(20/1920*100rem)", // xl
-          },
+          "@apply": "text-[16px] lg:text-xl",
         },
         ".body-14": {
           "font-size": "calc(14/1920*100rem)",
@@ -821,24 +795,6 @@ module.exports = {
                 const value = `clamp(${num1}px, ${valRem}rem, ${maxRem}rem)`;
                 decl.value = value;
               }
-            }
-          });
-        });
-      });
-    }),
-    plugin(({ addVariant, e }) => {
-      addVariant("em", ({ container, separator }) => {
-        const rootFontSize = 19.2; // This is your HTML root font-size
-        container.walkRules((rule) => {
-          rule.selector = `.${e(`em${separator}`)}${rule.selector.slice(1)}`;
-          rule.walkDecls((decl) => {
-            if (decl.value.includes("px")) {
-              // Convert the pixel number to rem
-              const value = decl.value.replace(
-                /(\d+)px/g,
-                (match, p1) => `${p1 / rootFontSize}em`
-              );
-              decl.value = value;
             }
           });
         });
